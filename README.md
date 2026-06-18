@@ -110,5 +110,26 @@ I can create a small PHP helper script to hash the sample rows automatically if 
 If you want, I can now:
 - convert the sample users' plain passwords to bcrypt hashes and update `config/sample_data.sql` (so imports create hashed passwords), or
 - add a small `scripts/hash_passwords.php` helper to convert existing DB rows to hashed passwords.
-
 Tell me which one you prefer and I will implement it.
+
+---
+
+## Firebase Realtime Database Integration
+
+This project includes Firebase Realtime Database integration for managing vehicle detection records.
+
+### Firebase Features
+
+- Store detected vehicle records in Firebase
+- Retrieve vehicle data in real time
+- Daily vehicle reports
+- Date-range (specific) reports
+- Vehicle record deletion and management
+- Latest vehicle data synchronization
+
+### Firebase Related Files
+
+- daily_report.php
+- specific_report.php
+- vehicle details.php
+- fetch_latest_data.php
