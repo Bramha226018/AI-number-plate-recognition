@@ -116,20 +116,103 @@ Tell me which one you prefer and I will implement it.
 
 ## Firebase Realtime Database Integration
 
-This project includes Firebase Realtime Database integration for managing vehicle detection records.
+This project uses Firebase Realtime Database to provide real-time storage and synchronization of vehicle detection records and system notifications. Firebase enables seamless communication between the ANPR system and the web dashboard without requiring manual database refreshes.
 
 ### Firebase Features
 
-- Store detected vehicle records in Firebase
-- Retrieve vehicle data in real time
-- Daily vehicle reports
-- Date-range (specific) reports
-- Vehicle record deletion and management
-- Latest vehicle data synchronization
+* Real-time vehicle detection record storage
+* Instant retrieval and display of detected number plates
+* Vehicle record management and deletion
+* System notification storage and monitoring
+* Daily and specific-date report generation
+* Live synchronization between detection system and admin dashboard
+
+### Firebase Database Structure
+
+```text
+vehicles
+│
+├── vehicle_id_1
+│   ├── plate_text
+│   └── timestamp
+│
+├── vehicle_id_2
+│   ├── plate_text
+│   └── timestamp
+│
+└── ...
+
+system_status
+│
+├── notification_id_1
+│   ├── status_message
+│   └── timestamp
+│
+└── ...
+```
 
 ### Firebase Related Files
 
-- daily_report.php
-- specific_report.php
-- vehicle details.php
-- fetch_latest_data.php
+| File                  | Purpose                                           |
+| --------------------- | ------------------------------------------------- |
+| Vehicle_Details.php   | Display, search and manage vehicle records        |
+| fetch_latest_data.php | Retrieve latest vehicle records from Firebase     |
+| notification.php      | Display and manage system notifications           |
+| generate_pdf.php      | Generate PDF reports from Firebase vehicle data   |
+| data_new.html         | Real-time Firebase vehicle monitoring dashboard   |
+| admin_dashboard.php   | Dashboard integration with Firebase notifications |
+
+### Firebase Console Screenshots
+
+#### Firebase Project Overview
+
+This screenshot shows the Firebase project dashboard used by the ANPR system.
+
+<img width="1918" height="967" alt="F1" src="https://github.com/user-attachments/assets/ca792a20-6778-4382-8bd6-0a472db1c973" />
+
+#### Firebase Realtime Database Overview
+
+The Firebase Realtime Database stores vehicle detection records and system notifications in real time.
+
+<img width="1916" height="1010" alt="F2" src="https://github.com/user-attachments/assets/b5825496-ae58-490b-9437-3c699812007a" />
+
+
+#### Vehicle Records Node
+
+The `vehicles` node contains detected vehicle number plates along with their corresponding timestamps.
+
+<img width="1232" height="516" alt="F4" src="https://github.com/user-attachments/assets/55333902-1d1d-4f50-b074-c482f777f8c5" />
+
+
+#### System Notifications Node
+
+The `system_status` node stores system execution logs and notification messages displayed on the admin dashboard.
+
+<img width="1137" height="405" alt="F3" src="https://github.com/user-attachments/assets/abbf80aa-9273-4068-8880-6b1f96e92317" />
+
+### Firebase Realtime Database
+
+The application stores vehicle detection records and system notifications in Firebase Realtime Database.
+
+**Database URL**
+
+```text
+https://notes-pro-f2823-default-rtdb.firebaseio.com/
+
+Firebase is used for:
+
+* Vehicle detection data storage
+* Real-time dashboard updates
+* Notification management
+* Report generation
+
+### Contribution
+
+Implemented Firebase Realtime Database integration for:
+
+* Real-time vehicle tracking
+* Vehicle record management
+* Notification handling
+* Report generation and analytics
+* Dashboard synchronization
+
